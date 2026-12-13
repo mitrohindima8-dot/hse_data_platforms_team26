@@ -12,4 +12,5 @@
 | ДЗ 4: Apache Spark под управлением YARN, таблица в Hive | [HW-4-spark](https://github.com/mitrohindima8-dot/hse_data_platforms_team26/tree/HW-4-spark) |
 | ДЗ 5: Процесс обработки данных | [HW-5](https://github.com/mitrohindima8-dot/hse_data_platforms_team26/tree/HW-5) |
 | ДЗ 6: загрузка данных в Cloudberry через gpfdist | [HW-6](https://github.com/mitrohindima8-dot/hse_data_platforms_team26/tree/HW-6/hw6) |
+| ДЗ 7: Создание Dashboard и визуализация | [HW-7](https://github.com/mitrohindima8-dot/hse_data_platforms_team26/tree/HW-7) |
 Инструкция по запуску и проверке лежит в README внутри каждой ветки.
