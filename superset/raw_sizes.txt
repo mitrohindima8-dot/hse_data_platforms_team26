@@ -1,0 +1,7 @@
+Source: HW-6, hw6/README.md
+File: taxi_small.csv
+Rows: 100000
+Reported original size: 6.8 MB
+
+The original CSV was removed during HW-6 cleanup.
+Exact byte size is not available for remeasurement.

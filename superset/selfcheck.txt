@@ -1,0 +1,141 @@
+Pager usage is off.
+=== Tables and distribution policies ===
+                           Table "team26.team26_taxi"
+     Column      |            Type             | Collation | Nullable | Default 
+-----------------+-----------------------------+-----------+----------+---------
+ pickup_day      | date                        |           |          | 
+ pickup_zone_id  | integer                     |           |          | 
+ passenger_count | numeric                     |           |          | 
+ trip_distance   | numeric                     |           |          | 
+ amount_cents    | integer                     |           |          | 
+ vendor_id       | integer                     |           |          | 
+ pickup_at       | timestamp without time zone |           |          | 
+ dropoff_at      | timestamp without time zone |           |          | 
+Distributed by: (pickup_at)
+
+               Table "team26.team26_daily"
+    Column    |  Type   | Collation | Nullable | Default 
+--------------+---------+-----------+----------+---------
+ pickup_day   | date    |           |          | 
+ trips        | bigint  |           |          | 
+ revenue_usd  | numeric |           |          | 
+ avg_distance | numeric |           |          | 
+Distributed randomly
+
+                Table "public.taxi_zones"
+    Column    |  Type   | Collation | Nullable | Default 
+--------------+---------+-----------+----------+---------
+ location_id  | integer |           |          | 
+ borough      | text    |           |          | 
+ zone         | text    |           |          | 
+ service_zone | text    |           |          | 
+Distributed by: (location_id)
+
+=== Row counts ===
+      relation       |  rows  
+---------------------+--------
+ team26.team26_taxi  | 100000
+ team26.team26_daily |      3
+ public.taxi_zones   |    265
+(3 rows)
+
+=== Taxi rows per segment (raw table) ===
+ segment | rows  |  pct  
+---------+-------+-------
+       0 | 50357 | 50.36
+       1 | 49643 | 49.64
+(2 rows)
+
+=== Distinct distribution keys ===
+ distinct_pickup_at | null_pickup_at 
+--------------------+----------------
+              63586 |              0
+(1 row)
+
+=== Dashboard KPIs ===
+ trips | revenue_usd | avg_check_usd | avg_distance 
+-------+-------------+---------------+--------------
+ 99987 |  3004146.40 |         30.05 |         4.20
+(1 row)
+
+=== Data checks ===
+        test        | actual | expected 
+--------------------+--------+----------
+ Daily total        |  99987 |    99987
+ Duplicate zone IDs |      0 |        0
+ January rows       |  99987 |    99987
+ Excluded rows      |     13 |       13
+ Joined rows        |  99987 |    99987
+(5 rows)
+
+=== Trips by hour ===
+ hour | trips 
+------+-------
+    0 |  6461
+    1 |  6160
+    2 |  5724
+    3 |  4162
+    4 |  2374
+    5 |  1666
+    6 |  2220
+    7 |  3609
+    8 |  4422
+    9 |  5158
+   10 |  6103
+   11 |  7006
+   12 |  7708
+   13 |  6327
+   14 |  3827
+   15 |  3970
+   16 |  4149
+   17 |  3663
+   18 |  3481
+   19 |  3180
+   20 |  2742
+   21 |  2315
+   22 |  2103
+   23 |  1457
+(24 rows)
+
+=== Trips by borough ===
+    borough    | trips 
+---------------+-------
+ Manhattan     | 84705
+ Queens        | 13463
+ Brooklyn      |  1087
+ Unknown       |   508
+ Bronx         |   191
+ EWR           |    29
+ Staten Island |     4
+(7 rows)
+
+=== Top ten zones ===
+             zone             | trips 
+------------------------------+-------
+ JFK Airport                  |  8035
+ Penn Station/Madison Sq West |  4302
+ Midtown Center               |  4072
+ LaGuardia Airport            |  3878
+ Upper East Side South        |  3360
+ Midtown East                 |  3345
+ Clinton East                 |  3104
+ Upper East Side North        |  3092
+ Times Sq/Theatre District    |  3057
+ Murray Hill                  |  2943
+(10 rows)
+
+=== Revenue by vendor ===
+ vendor_id | revenue_usd 
+-----------+-------------
+         2 |  2354279.48
+         1 |   649866.92
+(2 rows)
+
+=== Table and index sizes on primary segments (bytes) ===
+ schema |   relation   | table_bytes | index_bytes | total_size 
+--------+--------------+-------------+-------------+------------
+ public | taxi_zones   |      163840 |           0 | 160 kB
+ team26 | team26_daily |      163840 |           0 | 160 kB
+ team26 | team26_taxi  |     7733248 |           0 | 7552 kB
+(3 rows)
+
