@@ -18,7 +18,7 @@ check() {
 }
 
 if [ "$1" = "hive" ]; then
-  T="/usr/lib/jvm/java-25-openjdk-amd64/bin/java -jar $HOME/trino-cli-484 --server http://127.0.0.1:8080"
+  T="/usr/lib/jvm/java-25-openjdk-amd64/bin/java -jar $HOME/trino-cli-484 --server http://127.0.0.1:8080 --session hive.statistics_enabled=false"
   q() { $T --output-format TSV --execute "$1" 2>/dev/null; }
 
   #сначала все запросы из файла, вывод в hive_result.txt
